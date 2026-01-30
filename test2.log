@@ -1,0 +1,1436 @@
+# vsim -cvgperinstance -vopt -voptargs="+acc" -coverage -sva -c -do " log -r /* ;coverage save -onexit mem_cov2;run -all; exit" -wlf wave_file2.wlf -l test2.log -sv_seed random work.top "+UVM_TESTNAME=unspecified_test" 
+# Start time: 20:12:32 on Mar 03,2024
+# ** Note: (vsim-8009) Loading existing optimized design _opt
+# //  Questa Sim-64
+# //  Version 2022.1_2 linux_x86_64 Apr  2 2022
+# //
+# //  Copyright 1991-2022 Mentor Graphics Corporation
+# //  All Rights Reserved.
+# //
+# //  QuestaSim and its associated documentation contain trade
+# //  secrets and commercial or financial information that are the property of
+# //  Mentor Graphics Corporation and are privileged, confidential,
+# //  and exempt from disclosure under the Freedom of Information Act,
+# //  5 U.S.C. Section 552. Furthermore, this information
+# //  is prohibited from disclosure under the Trade Secrets Act,
+# //  18 U.S.C. Section 1905.
+# //
+# Loading sv_std.std
+# Loading work.apb_if(fast)
+# Loading work.ahb_if(fast)
+# Loading mtiUvm.uvm_pkg(fast)
+# Loading work.ahb_apb_pkg(fast)
+# Loading mtiUvm.questa_uvm_pkg(fast)
+# Loading work.top(fast)
+# Loading work.ahb_if(fast__2)
+# Loading work.apb_if(fast__2)
+# Loading work.rtl_top(fast)
+# Loading work.ahb(fast)
+# Loading work.apb_controller(fast)
+# Loading work.apb(fast)
+# Loading /home/cad/eda/Mentor_Graphics/Questasim/questasim/uvm-1.1d/linux_x86_64/uvm_dpi.so
+# ** Warning: (vsim-8634) Code was not compiled with coverage options.
+# Sv_Seed = 603938227
+#  log -r /* 
+# coverage save -onexit mem_cov2
+# run -all
+# ----------------------------------------------------------------
+# UVM-1.1d
+# (C) 2007-2013 Mentor Graphics Corporation
+# (C) 2007-2013 Cadence Design Systems, Inc.
+# (C) 2006-2013 Synopsys, Inc.
+# (C) 2011-2013 Cypress Semiconductor Corp.
+# ----------------------------------------------------------------
+# 
+#   ***********       IMPORTANT RELEASE NOTES         ************
+# 
+#   You are using a version of the UVM library that has been compiled
+#   with `UVM_NO_DEPRECATED undefined.
+#   See http://www.eda.org/svdb/view.php?id=3313 for more details.
+# 
+#   You are using a version of the UVM library that has been compiled
+#   with `UVM_OBJECT_MUST_HAVE_CONSTRUCTOR undefined.
+#   See http://www.eda.org/svdb/view.php?id=3770 for more details.
+# 
+#       (Specify +UVM_NO_RELNOTES to turn off this notice)
+# 
+# UVM_INFO verilog_src/questa_uvm_pkg-1.2/src/questa_uvm_pkg.sv(277) @ 0: reporter [Questa UVM] QUESTA_UVM-1.2.3
+# UVM_INFO verilog_src/questa_uvm_pkg-1.2/src/questa_uvm_pkg.sv(278) @ 0: reporter [Questa UVM]  questa_uvm::init(+struct)
+# UVM_INFO @ 0: reporter [RNTST] Running test unspecified_test...
+# env
+# ahb agent
+# apb agent
+# scoreboard
+# ahb agent
+# monitor ahb
+# sequencer and drivers ahb
+# apb agent
+# monitor apb
+# sequencer and drivers apb
+# UVM_INFO @ 0: reporter [UVMTOP] UVM testbench topology:
+# --------------------------------------------------------------------
+# Name                         Type                        Size  Value
+# --------------------------------------------------------------------
+# uvm_test_top                 unspecified_test            -     @479 
+#   ahb_apb_env                ahb_apb_env                 -     @495 
+#     ahb_top                  ahb_agent_top               -     @503 
+#       agt[0]                 ahb_agent                   -     @634 
+#         ahb_drv              ahb_driver                  -     @662 
+#           rsp_port           uvm_analysis_port           -     @677 
+#           seq_item_port      uvm_seq_item_pull_port      -     @669 
+#         ahb_mon              ahb_monitor                 -     @647 
+#           monitor_port       uvm_analysis_port           -     @654 
+#         ahb_seqr             ahb_sequencer               -     @685 
+#           rsp_export         uvm_analysis_export         -     @692 
+#           seq_item_export    uvm_seq_item_pull_imp       -     @786 
+#           arbitration_queue  array                       0     -    
+#           lock_queue         array                       0     -    
+#           num_last_reqs      integral                    32    'd1  
+#           num_last_rsps      integral                    32    'd1  
+#     apb_top                  apb_agent_top               -     @510 
+#       agt[0]                 apb_agent                   -     @802 
+#         apb_drv              apb_driver                  -     @830 
+#           rsp_port           uvm_analysis_port           -     @845 
+#           seq_item_port      uvm_seq_item_pull_port      -     @837 
+#         apb_mon              apb_monitor                 -     @815 
+#           monitor_port       uvm_analysis_port           -     @822 
+#         apb_seqr             apb_sequencer               -     @853 
+#           rsp_export         uvm_analysis_export         -     @860 
+#           seq_item_export    uvm_seq_item_pull_imp       -     @954 
+#           arbitration_queue  array                       0     -    
+#           lock_queue         array                       0     -    
+#           num_last_reqs      integral                    32    'd1  
+#           num_last_rsps      integral                    32    'd1  
+#     sb                       scoreboard                  -     @626 
+#       fifo_ahb[0]            uvm_tlm_analysis_fifo #(T)  -     @970 
+#         analysis_export      uvm_analysis_imp            -     @1009
+#         get_ap               uvm_analysis_port           -     @1001
+#         get_peek_export      uvm_get_peek_imp            -     @985 
+#         put_ap               uvm_analysis_port           -     @993 
+#         put_export           uvm_put_imp                 -     @977 
+#       fifo_apb[0]            uvm_tlm_analysis_fifo #(T)  -     @1017
+#         analysis_export      uvm_analysis_imp            -     @1056
+#         get_ap               uvm_analysis_port           -     @1048
+#         get_peek_export      uvm_get_peek_imp            -     @1032
+#         put_ap               uvm_analysis_port           -     @1040
+#         put_export           uvm_put_imp                 -     @1024
+#     vseqr                    virtual_sequencer           -     @517 
+#       rsp_export             uvm_analysis_export         -     @524 
+#       seq_item_export        uvm_seq_item_pull_imp       -     @618 
+#       arbitration_queue      array                       0     -    
+#       lock_queue             array                       0     -    
+#       num_last_reqs          integral                    32    'd1  
+#       num_last_rsps          integral                    32    'd1  
+# --------------------------------------------------------------------
+# 
+# UVM_INFO ../ahb_agt/ahb_driver.sv(79) @ 50: uvm_test_top.ahb_apb_env.ahb_top.agt[0].ahb_drv [AHB_DRIVER] printing from driver 
+#  -----------------------------------------------------------------------------------------------------------------------
+# Name                           Type       Size  Value                                                                  
+# -----------------------------------------------------------------------------------------------------------------------
+# req                            ahb_trans  -     @1099                                                                  
+#   begin_time                   time       64    30                                                                     
+#   depth                        int        32    'd2                                                                    
+#   parent sequence (name)       string     22    unspecified_length_seq                                                 
+#   parent sequence (full name)  string     71    uvm_test_top.ahb_apb_env.ahb_top.agt[0].ahb_seqr.unspecified_length_seq
+#   sequencer                    string     48    uvm_test_top.ahb_apb_env.ahb_top.agt[0].ahb_seqr                       
+#   Haddr                        integral   32    'h800002d6                                                             
+#   Hwdata                       integral   32    'h324a8fdc                                                             
+#   Hwrite                       integral   1     1                                                                      
+#   Htrans                       integral   2     2                                                                      
+#   Hsize                        integral   2     'd1                                                                    
+#   Hburst                       integral   3     'h1                                                                    
+#   Hrdata                       integral   32    'h0                                                                    
+# -----------------------------------------------------------------------------------------------------------------------
+# 
+#                   50
+# ----------------------------------------  12------------------------------------------
+# Width = 32, size 8 bits
+# UVM_INFO ../ahb_agt/ahb_driver.sv(79) @ 70: uvm_test_top.ahb_apb_env.ahb_top.agt[0].ahb_drv [AHB_DRIVER] printing from driver 
+#  -----------------------------------------------------------------------------------------------------------------------
+# Name                           Type       Size  Value                                                                  
+# -----------------------------------------------------------------------------------------------------------------------
+# req                            ahb_trans  -     @1099                                                                  
+#   begin_time                   time       64    50                                                                     
+#   end_time                     time       64    50                                                                     
+#   depth                        int        32    'd2                                                                    
+#   parent sequence (name)       string     22    unspecified_length_seq                                                 
+#   parent sequence (full name)  string     71    uvm_test_top.ahb_apb_env.ahb_top.agt[0].ahb_seqr.unspecified_length_seq
+#   sequencer                    string     48    uvm_test_top.ahb_apb_env.ahb_top.agt[0].ahb_seqr                       
+#   Haddr                        integral   32    'h800002d8                                                             
+#   Hwdata                       integral   32    'h34a290f8                                                             
+#   Hwrite                       integral   1     1                                                                      
+#   Htrans                       integral   2     3                                                                      
+#   Hsize                        integral   2     'd1                                                                    
+#   Hburst                       integral   3     'h1                                                                    
+#   Hrdata                       integral   32    'h0                                                                    
+# -----------------------------------------------------------------------------------------------------------------------
+# 
+#                   70
+# UVM_INFO ../ahb_agt/ahb_monitor.sv(76) @ 70: uvm_test_top.ahb_apb_env.ahb_top.agt[0].ahb_mon [AHB_Monitor] printing from monitor 
+#  -------------------------------------
+# Name      Type       Size  Value     
+# -------------------------------------
+# t_h       ahb_trans  -     @1089     
+#   Haddr   integral   32    'h800002d6
+#   Hwdata  integral   32    'h324a8fdc
+#   Hwrite  integral   1     1         
+#   Htrans  integral   2     2         
+#   Hsize   integral   2     'd1       
+#   Hburst  integral   3     'h1       
+#   Hrdata  integral   32    'h0       
+# -------------------------------------
+# 
+#                   70
+# size of a queue = 1
+# Width = 32, size 16 bits
+# UVM_INFO ../ahb_agt/ahb_driver.sv(79) @ 110: uvm_test_top.ahb_apb_env.ahb_top.agt[0].ahb_drv [AHB_DRIVER] printing from driver 
+#  -----------------------------------------------------------------------------------------------------------------------
+# Name                           Type       Size  Value                                                                  
+# -----------------------------------------------------------------------------------------------------------------------
+# req                            ahb_trans  -     @1099                                                                  
+#   begin_time                   time       64    70                                                                     
+#   end_time                     time       64    70                                                                     
+#   depth                        int        32    'd2                                                                    
+#   parent sequence (name)       string     22    unspecified_length_seq                                                 
+#   parent sequence (full name)  string     71    uvm_test_top.ahb_apb_env.ahb_top.agt[0].ahb_seqr.unspecified_length_seq
+#   sequencer                    string     48    uvm_test_top.ahb_apb_env.ahb_top.agt[0].ahb_seqr                       
+#   Haddr                        integral   32    'h800002da                                                             
+#   Hwdata                       integral   32    'h98aad105                                                             
+#   Hwrite                       integral   1     1                                                                      
+#   Htrans                       integral   2     3                                                                      
+#   Hsize                        integral   2     'd1                                                                    
+#   Hburst                       integral   3     'h1                                                                    
+#   Hrdata                       integral   32    'h0                                                                    
+# -----------------------------------------------------------------------------------------------------------------------
+# 
+#                  110
+# UVM_INFO ../ahb_agt/ahb_monitor.sv(76) @ 110: uvm_test_top.ahb_apb_env.ahb_top.agt[0].ahb_mon [AHB_Monitor] printing from monitor 
+#  -------------------------------------
+# Name      Type       Size  Value     
+# -------------------------------------
+# t_h       ahb_trans  -     @1176     
+#   Haddr   integral   32    'h800002d8
+#   Hwdata  integral   32    'h34a290f8
+#   Hwrite  integral   1     1         
+#   Htrans  integral   2     3         
+#   Hsize   integral   2     'd1       
+#   Hburst  integral   3     'h1       
+#   Hrdata  integral   32    'h0       
+# -------------------------------------
+# 
+#                  110
+# size of a queue = 2
+# UVM_INFO ../apb_agt/apb_driver.sv(59) @ 130: uvm_test_top.ahb_apb_env.apb_top.agt[0].apb_drv [APB_DRIVER] printing from driver 
+#  ---------------------------------
+# Name       Type       Size  Value
+# ---------------------------------
+# req        apb_trans  -     @1083
+#   Paddr    integral   32    'h0  
+#   Penable  integral   1     'd0  
+#   Pwrite   integral   1     'd0  
+#   Pselx    integral   4     'd0  
+#   Prdata   integral   32    'h0  
+#   Pwdata   integral   32    'h0  
+# ---------------------------------
+# 
+# UVM_INFO ../apb_agt/apb_monitor.sv(66) @ 130: uvm_test_top.ahb_apb_env.apb_top.agt[0].apb_mon [AHB_Monitor] printing from monitor 
+#  --------------------------------------
+# Name       Type       Size  Value     
+# --------------------------------------
+# t_h        apb_trans  -     @1079     
+#   Paddr    integral   32    'h800002d6
+#   Penable  integral   1     'd0       
+#   Pwrite   integral   1     1         
+#   Pselx    integral   4     'd1       
+#   Prdata   integral   32    'h0       
+#   Pwdata   integral   32    'h324a    
+# --------------------------------------
+# 
+# ADDRESS COMPARED SUCESSFULLY
+# HAADR=800002d6	PADDR=800002d6
+# DATA COMPARED SUCESSFULLY
+# HDATA=324a	PDATA=324a
+# Width = 32, size 16 bits
+# UVM_INFO ../ahb_agt/ahb_driver.sv(79) @ 150: uvm_test_top.ahb_apb_env.ahb_top.agt[0].ahb_drv [AHB_DRIVER] printing from driver 
+#  -----------------------------------------------------------------------------------------------------------------------
+# Name                           Type       Size  Value                                                                  
+# -----------------------------------------------------------------------------------------------------------------------
+# req                            ahb_trans  -     @1099                                                                  
+#   begin_time                   time       64    110                                                                    
+#   end_time                     time       64    110                                                                    
+#   depth                        int        32    'd2                                                                    
+#   parent sequence (name)       string     22    unspecified_length_seq                                                 
+#   parent sequence (full name)  string     71    uvm_test_top.ahb_apb_env.ahb_top.agt[0].ahb_seqr.unspecified_length_seq
+#   sequencer                    string     48    uvm_test_top.ahb_apb_env.ahb_top.agt[0].ahb_seqr                       
+#   Haddr                        integral   32    'h800002dc                                                             
+#   Hwdata                       integral   32    'hd35937fe                                                             
+#   Hwrite                       integral   1     1                                                                      
+#   Htrans                       integral   2     3                                                                      
+#   Hsize                        integral   2     'd1                                                                    
+#   Hburst                       integral   3     'h1                                                                    
+#   Hrdata                       integral   32    'h0                                                                    
+# -----------------------------------------------------------------------------------------------------------------------
+# 
+#                  150
+# UVM_INFO ../ahb_agt/ahb_monitor.sv(76) @ 150: uvm_test_top.ahb_apb_env.ahb_top.agt[0].ahb_mon [AHB_Monitor] printing from monitor 
+#  -------------------------------------
+# Name      Type       Size  Value     
+# -------------------------------------
+# t_h       ahb_trans  -     @1180     
+#   Haddr   integral   32    'h800002da
+#   Hwdata  integral   32    'h98aad105
+#   Hwrite  integral   1     1         
+#   Htrans  integral   2     3         
+#   Hsize   integral   2     'd1       
+#   Hburst  integral   3     'h1       
+#   Hrdata  integral   32    'h0       
+# -------------------------------------
+# 
+#                  150
+# size of a queue = 2
+# UVM_INFO ../apb_agt/apb_driver.sv(59) @ 170: uvm_test_top.ahb_apb_env.apb_top.agt[0].apb_drv [APB_DRIVER] printing from driver 
+#  ---------------------------------
+# Name       Type       Size  Value
+# ---------------------------------
+# req        apb_trans  -     @1083
+#   Paddr    integral   32    'h0  
+#   Penable  integral   1     'd0  
+#   Pwrite   integral   1     'd0  
+#   Pselx    integral   4     'd0  
+#   Prdata   integral   32    'h0  
+#   Pwdata   integral   32    'h0  
+# ---------------------------------
+# 
+# UVM_INFO ../apb_agt/apb_monitor.sv(66) @ 170: uvm_test_top.ahb_apb_env.apb_top.agt[0].apb_mon [AHB_Monitor] printing from monitor 
+#  --------------------------------------
+# Name       Type       Size  Value     
+# --------------------------------------
+# t_h        apb_trans  -     @1184     
+#   Paddr    integral   32    'h800002d8
+#   Penable  integral   1     'd0       
+#   Pwrite   integral   1     1         
+#   Pselx    integral   4     'd1       
+#   Prdata   integral   32    'h0       
+#   Pwdata   integral   32    'h90f8    
+# --------------------------------------
+# 
+# ADDRESS COMPARED SUCESSFULLY
+# HAADR=800002d8	PADDR=800002d8
+# DATA COMPARED SUCESSFULLY
+# HDATA=90f8	PDATA=90f8
+# Width = 32, size 16 bits
+# UVM_INFO ../ahb_agt/ahb_driver.sv(79) @ 190: uvm_test_top.ahb_apb_env.ahb_top.agt[0].ahb_drv [AHB_DRIVER] printing from driver 
+#  -----------------------------------------------------------------------------------------------------------------------
+# Name                           Type       Size  Value                                                                  
+# -----------------------------------------------------------------------------------------------------------------------
+# req                            ahb_trans  -     @1099                                                                  
+#   begin_time                   time       64    150                                                                    
+#   end_time                     time       64    150                                                                    
+#   depth                        int        32    'd2                                                                    
+#   parent sequence (name)       string     22    unspecified_length_seq                                                 
+#   parent sequence (full name)  string     71    uvm_test_top.ahb_apb_env.ahb_top.agt[0].ahb_seqr.unspecified_length_seq
+#   sequencer                    string     48    uvm_test_top.ahb_apb_env.ahb_top.agt[0].ahb_seqr                       
+#   Haddr                        integral   32    'h800002de                                                             
+#   Hwdata                       integral   32    'h4984bc56                                                             
+#   Hwrite                       integral   1     1                                                                      
+#   Htrans                       integral   2     3                                                                      
+#   Hsize                        integral   2     'd1                                                                    
+#   Hburst                       integral   3     'h1                                                                    
+#   Hrdata                       integral   32    'h0                                                                    
+# -----------------------------------------------------------------------------------------------------------------------
+# 
+#                  190
+# UVM_INFO ../ahb_agt/ahb_monitor.sv(76) @ 190: uvm_test_top.ahb_apb_env.ahb_top.agt[0].ahb_mon [AHB_Monitor] printing from monitor 
+#  -------------------------------------
+# Name      Type       Size  Value     
+# -------------------------------------
+# t_h       ahb_trans  -     @1188     
+#   Haddr   integral   32    'h800002dc
+#   Hwdata  integral   32    'hd35937fe
+#   Hwrite  integral   1     1         
+#   Htrans  integral   2     3         
+#   Hsize   integral   2     'd1       
+#   Hburst  integral   3     'h1       
+#   Hrdata  integral   32    'h0       
+# -------------------------------------
+# 
+#                  190
+# size of a queue = 2
+# UVM_INFO ../apb_agt/apb_driver.sv(59) @ 210: uvm_test_top.ahb_apb_env.apb_top.agt[0].apb_drv [APB_DRIVER] printing from driver 
+#  ---------------------------------
+# Name       Type       Size  Value
+# ---------------------------------
+# req        apb_trans  -     @1083
+#   Paddr    integral   32    'h0  
+#   Penable  integral   1     'd0  
+#   Pwrite   integral   1     'd0  
+#   Pselx    integral   4     'd0  
+#   Prdata   integral   32    'h0  
+#   Pwdata   integral   32    'h0  
+# ---------------------------------
+# 
+# UVM_INFO ../apb_agt/apb_monitor.sv(66) @ 210: uvm_test_top.ahb_apb_env.apb_top.agt[0].apb_mon [AHB_Monitor] printing from monitor 
+#  --------------------------------------
+# Name       Type       Size  Value     
+# --------------------------------------
+# t_h        apb_trans  -     @1192     
+#   Paddr    integral   32    'h800002da
+#   Penable  integral   1     'd0       
+#   Pwrite   integral   1     1         
+#   Pselx    integral   4     'd1       
+#   Prdata   integral   32    'h0       
+#   Pwdata   integral   32    'h98aa    
+# --------------------------------------
+# 
+# ADDRESS COMPARED SUCESSFULLY
+# HAADR=800002da	PADDR=800002da
+# DATA COMPARED SUCESSFULLY
+# HDATA=98aa	PDATA=98aa
+# Width = 32, size 16 bits
+# UVM_INFO ../ahb_agt/ahb_driver.sv(79) @ 230: uvm_test_top.ahb_apb_env.ahb_top.agt[0].ahb_drv [AHB_DRIVER] printing from driver 
+#  -----------------------------------------------------------------------------------------------------------------------
+# Name                           Type       Size  Value                                                                  
+# -----------------------------------------------------------------------------------------------------------------------
+# req                            ahb_trans  -     @1099                                                                  
+#   begin_time                   time       64    190                                                                    
+#   end_time                     time       64    190                                                                    
+#   depth                        int        32    'd2                                                                    
+#   parent sequence (name)       string     22    unspecified_length_seq                                                 
+#   parent sequence (full name)  string     71    uvm_test_top.ahb_apb_env.ahb_top.agt[0].ahb_seqr.unspecified_length_seq
+#   sequencer                    string     48    uvm_test_top.ahb_apb_env.ahb_top.agt[0].ahb_seqr                       
+#   Haddr                        integral   32    'h800002e0                                                             
+#   Hwdata                       integral   32    'hbd1a0f6c                                                             
+#   Hwrite                       integral   1     1                                                                      
+#   Htrans                       integral   2     3                                                                      
+#   Hsize                        integral   2     'd1                                                                    
+#   Hburst                       integral   3     'h1                                                                    
+#   Hrdata                       integral   32    'h0                                                                    
+# -----------------------------------------------------------------------------------------------------------------------
+# 
+#                  230
+# UVM_INFO ../ahb_agt/ahb_monitor.sv(76) @ 230: uvm_test_top.ahb_apb_env.ahb_top.agt[0].ahb_mon [AHB_Monitor] printing from monitor 
+#  -------------------------------------
+# Name      Type       Size  Value     
+# -------------------------------------
+# t_h       ahb_trans  -     @1196     
+#   Haddr   integral   32    'h800002de
+#   Hwdata  integral   32    'h4984bc56
+#   Hwrite  integral   1     1         
+#   Htrans  integral   2     3         
+#   Hsize   integral   2     'd1       
+#   Hburst  integral   3     'h1       
+#   Hrdata  integral   32    'h0       
+# -------------------------------------
+# 
+#                  230
+# size of a queue = 2
+# UVM_INFO ../apb_agt/apb_driver.sv(59) @ 250: uvm_test_top.ahb_apb_env.apb_top.agt[0].apb_drv [APB_DRIVER] printing from driver 
+#  ---------------------------------
+# Name       Type       Size  Value
+# ---------------------------------
+# req        apb_trans  -     @1083
+#   Paddr    integral   32    'h0  
+#   Penable  integral   1     'd0  
+#   Pwrite   integral   1     'd0  
+#   Pselx    integral   4     'd0  
+#   Prdata   integral   32    'h0  
+#   Pwdata   integral   32    'h0  
+# ---------------------------------
+# 
+# UVM_INFO ../apb_agt/apb_monitor.sv(66) @ 250: uvm_test_top.ahb_apb_env.apb_top.agt[0].apb_mon [AHB_Monitor] printing from monitor 
+#  --------------------------------------
+# Name       Type       Size  Value     
+# --------------------------------------
+# t_h        apb_trans  -     @1200     
+#   Paddr    integral   32    'h800002dc
+#   Penable  integral   1     'd0       
+#   Pwrite   integral   1     1         
+#   Pselx    integral   4     'd1       
+#   Prdata   integral   32    'h0       
+#   Pwdata   integral   32    'h37fe    
+# --------------------------------------
+# 
+# ADDRESS COMPARED SUCESSFULLY
+# HAADR=800002dc	PADDR=800002dc
+# DATA COMPARED SUCESSFULLY
+# HDATA=37fe	PDATA=37fe
+# Width = 32, size 16 bits
+# UVM_INFO ../ahb_agt/ahb_driver.sv(79) @ 270: uvm_test_top.ahb_apb_env.ahb_top.agt[0].ahb_drv [AHB_DRIVER] printing from driver 
+#  -----------------------------------------------------------------------------------------------------------------------
+# Name                           Type       Size  Value                                                                  
+# -----------------------------------------------------------------------------------------------------------------------
+# req                            ahb_trans  -     @1099                                                                  
+#   begin_time                   time       64    230                                                                    
+#   end_time                     time       64    230                                                                    
+#   depth                        int        32    'd2                                                                    
+#   parent sequence (name)       string     22    unspecified_length_seq                                                 
+#   parent sequence (full name)  string     71    uvm_test_top.ahb_apb_env.ahb_top.agt[0].ahb_seqr.unspecified_length_seq
+#   sequencer                    string     48    uvm_test_top.ahb_apb_env.ahb_top.agt[0].ahb_seqr                       
+#   Haddr                        integral   32    'h800002e2                                                             
+#   Hwdata                       integral   32    'h72cec81c                                                             
+#   Hwrite                       integral   1     1                                                                      
+#   Htrans                       integral   2     3                                                                      
+#   Hsize                        integral   2     'd1                                                                    
+#   Hburst                       integral   3     'h1                                                                    
+#   Hrdata                       integral   32    'h0                                                                    
+# -----------------------------------------------------------------------------------------------------------------------
+# 
+#                  270
+# UVM_INFO ../ahb_agt/ahb_monitor.sv(76) @ 270: uvm_test_top.ahb_apb_env.ahb_top.agt[0].ahb_mon [AHB_Monitor] printing from monitor 
+#  -------------------------------------
+# Name      Type       Size  Value     
+# -------------------------------------
+# t_h       ahb_trans  -     @1204     
+#   Haddr   integral   32    'h800002e0
+#   Hwdata  integral   32    'hbd1a0f6c
+#   Hwrite  integral   1     1         
+#   Htrans  integral   2     3         
+#   Hsize   integral   2     'd1       
+#   Hburst  integral   3     'h1       
+#   Hrdata  integral   32    'h0       
+# -------------------------------------
+# 
+#                  270
+# size of a queue = 2
+# UVM_INFO ../apb_agt/apb_driver.sv(59) @ 290: uvm_test_top.ahb_apb_env.apb_top.agt[0].apb_drv [APB_DRIVER] printing from driver 
+#  ---------------------------------
+# Name       Type       Size  Value
+# ---------------------------------
+# req        apb_trans  -     @1083
+#   Paddr    integral   32    'h0  
+#   Penable  integral   1     'd0  
+#   Pwrite   integral   1     'd0  
+#   Pselx    integral   4     'd0  
+#   Prdata   integral   32    'h0  
+#   Pwdata   integral   32    'h0  
+# ---------------------------------
+# 
+# UVM_INFO ../apb_agt/apb_monitor.sv(66) @ 290: uvm_test_top.ahb_apb_env.apb_top.agt[0].apb_mon [AHB_Monitor] printing from monitor 
+#  --------------------------------------
+# Name       Type       Size  Value     
+# --------------------------------------
+# t_h        apb_trans  -     @1208     
+#   Paddr    integral   32    'h800002de
+#   Penable  integral   1     'd0       
+#   Pwrite   integral   1     1         
+#   Pselx    integral   4     'd1       
+#   Prdata   integral   32    'h0       
+#   Pwdata   integral   32    'h4984    
+# --------------------------------------
+# 
+# ADDRESS COMPARED SUCESSFULLY
+# HAADR=800002de	PADDR=800002de
+# DATA COMPARED SUCESSFULLY
+# HDATA=4984	PDATA=4984
+# Width = 32, size 16 bits
+# UVM_INFO ../ahb_agt/ahb_driver.sv(79) @ 310: uvm_test_top.ahb_apb_env.ahb_top.agt[0].ahb_drv [AHB_DRIVER] printing from driver 
+#  -----------------------------------------------------------------------------------------------------------------------
+# Name                           Type       Size  Value                                                                  
+# -----------------------------------------------------------------------------------------------------------------------
+# req                            ahb_trans  -     @1099                                                                  
+#   begin_time                   time       64    270                                                                    
+#   end_time                     time       64    270                                                                    
+#   depth                        int        32    'd2                                                                    
+#   parent sequence (name)       string     22    unspecified_length_seq                                                 
+#   parent sequence (full name)  string     71    uvm_test_top.ahb_apb_env.ahb_top.agt[0].ahb_seqr.unspecified_length_seq
+#   sequencer                    string     48    uvm_test_top.ahb_apb_env.ahb_top.agt[0].ahb_seqr                       
+#   Haddr                        integral   32    'h800002e4                                                             
+#   Hwdata                       integral   32    'h4f5ad87e                                                             
+#   Hwrite                       integral   1     1                                                                      
+#   Htrans                       integral   2     3                                                                      
+#   Hsize                        integral   2     'd1                                                                    
+#   Hburst                       integral   3     'h1                                                                    
+#   Hrdata                       integral   32    'h0                                                                    
+# -----------------------------------------------------------------------------------------------------------------------
+# 
+#                  310
+# UVM_INFO ../ahb_agt/ahb_monitor.sv(76) @ 310: uvm_test_top.ahb_apb_env.ahb_top.agt[0].ahb_mon [AHB_Monitor] printing from monitor 
+#  -------------------------------------
+# Name      Type       Size  Value     
+# -------------------------------------
+# t_h       ahb_trans  -     @1212     
+#   Haddr   integral   32    'h800002e2
+#   Hwdata  integral   32    'h72cec81c
+#   Hwrite  integral   1     1         
+#   Htrans  integral   2     3         
+#   Hsize   integral   2     'd1       
+#   Hburst  integral   3     'h1       
+#   Hrdata  integral   32    'h0       
+# -------------------------------------
+# 
+#                  310
+# size of a queue = 2
+# UVM_INFO ../apb_agt/apb_driver.sv(59) @ 330: uvm_test_top.ahb_apb_env.apb_top.agt[0].apb_drv [APB_DRIVER] printing from driver 
+#  ---------------------------------
+# Name       Type       Size  Value
+# ---------------------------------
+# req        apb_trans  -     @1083
+#   Paddr    integral   32    'h0  
+#   Penable  integral   1     'd0  
+#   Pwrite   integral   1     'd0  
+#   Pselx    integral   4     'd0  
+#   Prdata   integral   32    'h0  
+#   Pwdata   integral   32    'h0  
+# ---------------------------------
+# 
+# UVM_INFO ../apb_agt/apb_monitor.sv(66) @ 330: uvm_test_top.ahb_apb_env.apb_top.agt[0].apb_mon [AHB_Monitor] printing from monitor 
+#  --------------------------------------
+# Name       Type       Size  Value     
+# --------------------------------------
+# t_h        apb_trans  -     @1216     
+#   Paddr    integral   32    'h800002e0
+#   Penable  integral   1     'd0       
+#   Pwrite   integral   1     1         
+#   Pselx    integral   4     'd1       
+#   Prdata   integral   32    'h0       
+#   Pwdata   integral   32    'hf6c     
+# --------------------------------------
+# 
+# ADDRESS COMPARED SUCESSFULLY
+# HAADR=800002e0	PADDR=800002e0
+# DATA COMPARED SUCESSFULLY
+# HDATA=f6c	PDATA=f6c
+# Width = 32, size 16 bits
+# UVM_INFO ../ahb_agt/ahb_driver.sv(79) @ 350: uvm_test_top.ahb_apb_env.ahb_top.agt[0].ahb_drv [AHB_DRIVER] printing from driver 
+#  -----------------------------------------------------------------------------------------------------------------------
+# Name                           Type       Size  Value                                                                  
+# -----------------------------------------------------------------------------------------------------------------------
+# req                            ahb_trans  -     @1099                                                                  
+#   begin_time                   time       64    310                                                                    
+#   end_time                     time       64    310                                                                    
+#   depth                        int        32    'd2                                                                    
+#   parent sequence (name)       string     22    unspecified_length_seq                                                 
+#   parent sequence (full name)  string     71    uvm_test_top.ahb_apb_env.ahb_top.agt[0].ahb_seqr.unspecified_length_seq
+#   sequencer                    string     48    uvm_test_top.ahb_apb_env.ahb_top.agt[0].ahb_seqr                       
+#   Haddr                        integral   32    'h800002e6                                                             
+#   Hwdata                       integral   32    'hc0bf00c                                                              
+#   Hwrite                       integral   1     1                                                                      
+#   Htrans                       integral   2     3                                                                      
+#   Hsize                        integral   2     'd1                                                                    
+#   Hburst                       integral   3     'h1                                                                    
+#   Hrdata                       integral   32    'h0                                                                    
+# -----------------------------------------------------------------------------------------------------------------------
+# 
+#                  350
+# UVM_INFO ../ahb_agt/ahb_monitor.sv(76) @ 350: uvm_test_top.ahb_apb_env.ahb_top.agt[0].ahb_mon [AHB_Monitor] printing from monitor 
+#  -------------------------------------
+# Name      Type       Size  Value     
+# -------------------------------------
+# t_h       ahb_trans  -     @1220     
+#   Haddr   integral   32    'h800002e4
+#   Hwdata  integral   32    'h4f5ad87e
+#   Hwrite  integral   1     1         
+#   Htrans  integral   2     3         
+#   Hsize   integral   2     'd1       
+#   Hburst  integral   3     'h1       
+#   Hrdata  integral   32    'h0       
+# -------------------------------------
+# 
+#                  350
+# size of a queue = 2
+# UVM_INFO ../apb_agt/apb_driver.sv(59) @ 370: uvm_test_top.ahb_apb_env.apb_top.agt[0].apb_drv [APB_DRIVER] printing from driver 
+#  ---------------------------------
+# Name       Type       Size  Value
+# ---------------------------------
+# req        apb_trans  -     @1083
+#   Paddr    integral   32    'h0  
+#   Penable  integral   1     'd0  
+#   Pwrite   integral   1     'd0  
+#   Pselx    integral   4     'd0  
+#   Prdata   integral   32    'h0  
+#   Pwdata   integral   32    'h0  
+# ---------------------------------
+# 
+# UVM_INFO ../apb_agt/apb_monitor.sv(66) @ 370: uvm_test_top.ahb_apb_env.apb_top.agt[0].apb_mon [AHB_Monitor] printing from monitor 
+#  --------------------------------------
+# Name       Type       Size  Value     
+# --------------------------------------
+# t_h        apb_trans  -     @1224     
+#   Paddr    integral   32    'h800002e2
+#   Penable  integral   1     'd0       
+#   Pwrite   integral   1     1         
+#   Pselx    integral   4     'd1       
+#   Prdata   integral   32    'h0       
+#   Pwdata   integral   32    'h72ce    
+# --------------------------------------
+# 
+# ADDRESS COMPARED SUCESSFULLY
+# HAADR=800002e2	PADDR=800002e2
+# DATA COMPARED SUCESSFULLY
+# HDATA=72ce	PDATA=72ce
+# Width = 32, size 16 bits
+# UVM_INFO ../ahb_agt/ahb_driver.sv(79) @ 390: uvm_test_top.ahb_apb_env.ahb_top.agt[0].ahb_drv [AHB_DRIVER] printing from driver 
+#  -----------------------------------------------------------------------------------------------------------------------
+# Name                           Type       Size  Value                                                                  
+# -----------------------------------------------------------------------------------------------------------------------
+# req                            ahb_trans  -     @1099                                                                  
+#   begin_time                   time       64    350                                                                    
+#   end_time                     time       64    350                                                                    
+#   depth                        int        32    'd2                                                                    
+#   parent sequence (name)       string     22    unspecified_length_seq                                                 
+#   parent sequence (full name)  string     71    uvm_test_top.ahb_apb_env.ahb_top.agt[0].ahb_seqr.unspecified_length_seq
+#   sequencer                    string     48    uvm_test_top.ahb_apb_env.ahb_top.agt[0].ahb_seqr                       
+#   Haddr                        integral   32    'h800002e8                                                             
+#   Hwdata                       integral   32    'h65eb025a                                                             
+#   Hwrite                       integral   1     1                                                                      
+#   Htrans                       integral   2     3                                                                      
+#   Hsize                        integral   2     'd1                                                                    
+#   Hburst                       integral   3     'h1                                                                    
+#   Hrdata                       integral   32    'h0                                                                    
+# -----------------------------------------------------------------------------------------------------------------------
+# 
+#                  390
+# UVM_INFO ../ahb_agt/ahb_monitor.sv(76) @ 390: uvm_test_top.ahb_apb_env.ahb_top.agt[0].ahb_mon [AHB_Monitor] printing from monitor 
+#  -------------------------------------
+# Name      Type       Size  Value     
+# -------------------------------------
+# t_h       ahb_trans  -     @1228     
+#   Haddr   integral   32    'h800002e6
+#   Hwdata  integral   32    'hc0bf00c 
+#   Hwrite  integral   1     1         
+#   Htrans  integral   2     3         
+#   Hsize   integral   2     'd1       
+#   Hburst  integral   3     'h1       
+#   Hrdata  integral   32    'h0       
+# -------------------------------------
+# 
+#                  390
+# size of a queue = 2
+# UVM_INFO ../apb_agt/apb_driver.sv(59) @ 410: uvm_test_top.ahb_apb_env.apb_top.agt[0].apb_drv [APB_DRIVER] printing from driver 
+#  ---------------------------------
+# Name       Type       Size  Value
+# ---------------------------------
+# req        apb_trans  -     @1083
+#   Paddr    integral   32    'h0  
+#   Penable  integral   1     'd0  
+#   Pwrite   integral   1     'd0  
+#   Pselx    integral   4     'd0  
+#   Prdata   integral   32    'h0  
+#   Pwdata   integral   32    'h0  
+# ---------------------------------
+# 
+# UVM_INFO ../apb_agt/apb_monitor.sv(66) @ 410: uvm_test_top.ahb_apb_env.apb_top.agt[0].apb_mon [AHB_Monitor] printing from monitor 
+#  --------------------------------------
+# Name       Type       Size  Value     
+# --------------------------------------
+# t_h        apb_trans  -     @1232     
+#   Paddr    integral   32    'h800002e4
+#   Penable  integral   1     'd0       
+#   Pwrite   integral   1     1         
+#   Pselx    integral   4     'd1       
+#   Prdata   integral   32    'h0       
+#   Pwdata   integral   32    'hd87e    
+# --------------------------------------
+# 
+# ADDRESS COMPARED SUCESSFULLY
+# HAADR=800002e4	PADDR=800002e4
+# DATA COMPARED SUCESSFULLY
+# HDATA=d87e	PDATA=d87e
+# Width = 32, size 16 bits
+# UVM_INFO ../ahb_agt/ahb_driver.sv(79) @ 430: uvm_test_top.ahb_apb_env.ahb_top.agt[0].ahb_drv [AHB_DRIVER] printing from driver 
+#  -----------------------------------------------------------------------------------------------------------------------
+# Name                           Type       Size  Value                                                                  
+# -----------------------------------------------------------------------------------------------------------------------
+# req                            ahb_trans  -     @1099                                                                  
+#   begin_time                   time       64    390                                                                    
+#   end_time                     time       64    390                                                                    
+#   depth                        int        32    'd2                                                                    
+#   parent sequence (name)       string     22    unspecified_length_seq                                                 
+#   parent sequence (full name)  string     71    uvm_test_top.ahb_apb_env.ahb_top.agt[0].ahb_seqr.unspecified_length_seq
+#   sequencer                    string     48    uvm_test_top.ahb_apb_env.ahb_top.agt[0].ahb_seqr                       
+#   Haddr                        integral   32    'h800002ea                                                             
+#   Hwdata                       integral   32    'h7cf9a2aa                                                             
+#   Hwrite                       integral   1     1                                                                      
+#   Htrans                       integral   2     3                                                                      
+#   Hsize                        integral   2     'd1                                                                    
+#   Hburst                       integral   3     'h1                                                                    
+#   Hrdata                       integral   32    'h0                                                                    
+# -----------------------------------------------------------------------------------------------------------------------
+# 
+#                  430
+# UVM_INFO ../ahb_agt/ahb_monitor.sv(76) @ 430: uvm_test_top.ahb_apb_env.ahb_top.agt[0].ahb_mon [AHB_Monitor] printing from monitor 
+#  -------------------------------------
+# Name      Type       Size  Value     
+# -------------------------------------
+# t_h       ahb_trans  -     @1236     
+#   Haddr   integral   32    'h800002e8
+#   Hwdata  integral   32    'h65eb025a
+#   Hwrite  integral   1     1         
+#   Htrans  integral   2     3         
+#   Hsize   integral   2     'd1       
+#   Hburst  integral   3     'h1       
+#   Hrdata  integral   32    'h0       
+# -------------------------------------
+# 
+#                  430
+# size of a queue = 2
+# UVM_INFO ../apb_agt/apb_driver.sv(59) @ 450: uvm_test_top.ahb_apb_env.apb_top.agt[0].apb_drv [APB_DRIVER] printing from driver 
+#  ---------------------------------
+# Name       Type       Size  Value
+# ---------------------------------
+# req        apb_trans  -     @1083
+#   Paddr    integral   32    'h0  
+#   Penable  integral   1     'd0  
+#   Pwrite   integral   1     'd0  
+#   Pselx    integral   4     'd0  
+#   Prdata   integral   32    'h0  
+#   Pwdata   integral   32    'h0  
+# ---------------------------------
+# 
+# UVM_INFO ../apb_agt/apb_monitor.sv(66) @ 450: uvm_test_top.ahb_apb_env.apb_top.agt[0].apb_mon [AHB_Monitor] printing from monitor 
+#  --------------------------------------
+# Name       Type       Size  Value     
+# --------------------------------------
+# t_h        apb_trans  -     @1240     
+#   Paddr    integral   32    'h800002e6
+#   Penable  integral   1     'd0       
+#   Pwrite   integral   1     1         
+#   Pselx    integral   4     'd1       
+#   Prdata   integral   32    'h0       
+#   Pwdata   integral   32    'hc0b     
+# --------------------------------------
+# 
+# ADDRESS COMPARED SUCESSFULLY
+# HAADR=800002e6	PADDR=800002e6
+# DATA COMPARED SUCESSFULLY
+# HDATA=c0b	PDATA=c0b
+# Width = 32, size 16 bits
+# UVM_INFO ../ahb_agt/ahb_driver.sv(79) @ 470: uvm_test_top.ahb_apb_env.ahb_top.agt[0].ahb_drv [AHB_DRIVER] printing from driver 
+#  -----------------------------------------------------------------------------------------------------------------------
+# Name                           Type       Size  Value                                                                  
+# -----------------------------------------------------------------------------------------------------------------------
+# req                            ahb_trans  -     @1099                                                                  
+#   begin_time                   time       64    430                                                                    
+#   end_time                     time       64    430                                                                    
+#   depth                        int        32    'd2                                                                    
+#   parent sequence (name)       string     22    unspecified_length_seq                                                 
+#   parent sequence (full name)  string     71    uvm_test_top.ahb_apb_env.ahb_top.agt[0].ahb_seqr.unspecified_length_seq
+#   sequencer                    string     48    uvm_test_top.ahb_apb_env.ahb_top.agt[0].ahb_seqr                       
+#   Haddr                        integral   32    'h800002ec                                                             
+#   Hwdata                       integral   32    'h3604fbe                                                              
+#   Hwrite                       integral   1     1                                                                      
+#   Htrans                       integral   2     3                                                                      
+#   Hsize                        integral   2     'd1                                                                    
+#   Hburst                       integral   3     'h1                                                                    
+#   Hrdata                       integral   32    'h0                                                                    
+# -----------------------------------------------------------------------------------------------------------------------
+# 
+#                  470
+# UVM_INFO ../ahb_agt/ahb_monitor.sv(76) @ 470: uvm_test_top.ahb_apb_env.ahb_top.agt[0].ahb_mon [AHB_Monitor] printing from monitor 
+#  -------------------------------------
+# Name      Type       Size  Value     
+# -------------------------------------
+# t_h       ahb_trans  -     @1244     
+#   Haddr   integral   32    'h800002ea
+#   Hwdata  integral   32    'h7cf9a2aa
+#   Hwrite  integral   1     1         
+#   Htrans  integral   2     3         
+#   Hsize   integral   2     'd1       
+#   Hburst  integral   3     'h1       
+#   Hrdata  integral   32    'h0       
+# -------------------------------------
+# 
+#                  470
+# size of a queue = 2
+# UVM_INFO ../apb_agt/apb_driver.sv(59) @ 490: uvm_test_top.ahb_apb_env.apb_top.agt[0].apb_drv [APB_DRIVER] printing from driver 
+#  ---------------------------------
+# Name       Type       Size  Value
+# ---------------------------------
+# req        apb_trans  -     @1083
+#   Paddr    integral   32    'h0  
+#   Penable  integral   1     'd0  
+#   Pwrite   integral   1     'd0  
+#   Pselx    integral   4     'd0  
+#   Prdata   integral   32    'h0  
+#   Pwdata   integral   32    'h0  
+# ---------------------------------
+# 
+# UVM_INFO ../apb_agt/apb_monitor.sv(66) @ 490: uvm_test_top.ahb_apb_env.apb_top.agt[0].apb_mon [AHB_Monitor] printing from monitor 
+#  --------------------------------------
+# Name       Type       Size  Value     
+# --------------------------------------
+# t_h        apb_trans  -     @1248     
+#   Paddr    integral   32    'h800002e8
+#   Penable  integral   1     'd0       
+#   Pwrite   integral   1     1         
+#   Pselx    integral   4     'd1       
+#   Prdata   integral   32    'h0       
+#   Pwdata   integral   32    'h25a     
+# --------------------------------------
+# 
+# ADDRESS COMPARED SUCESSFULLY
+# HAADR=800002e8	PADDR=800002e8
+# DATA COMPARED SUCESSFULLY
+# HDATA=25a	PDATA=25a
+# Width = 32, size 16 bits
+# UVM_INFO ../ahb_agt/ahb_driver.sv(79) @ 510: uvm_test_top.ahb_apb_env.ahb_top.agt[0].ahb_drv [AHB_DRIVER] printing from driver 
+#  -----------------------------------------------------------------------------------------------------------------------
+# Name                           Type       Size  Value                                                                  
+# -----------------------------------------------------------------------------------------------------------------------
+# req                            ahb_trans  -     @1099                                                                  
+#   begin_time                   time       64    470                                                                    
+#   end_time                     time       64    470                                                                    
+#   depth                        int        32    'd2                                                                    
+#   parent sequence (name)       string     22    unspecified_length_seq                                                 
+#   parent sequence (full name)  string     71    uvm_test_top.ahb_apb_env.ahb_top.agt[0].ahb_seqr.unspecified_length_seq
+#   sequencer                    string     48    uvm_test_top.ahb_apb_env.ahb_top.agt[0].ahb_seqr                       
+#   Haddr                        integral   32    'h800002ee                                                             
+#   Hwdata                       integral   32    'h39bad1f1                                                             
+#   Hwrite                       integral   1     1                                                                      
+#   Htrans                       integral   2     3                                                                      
+#   Hsize                        integral   2     'd1                                                                    
+#   Hburst                       integral   3     'h1                                                                    
+#   Hrdata                       integral   32    'h0                                                                    
+# -----------------------------------------------------------------------------------------------------------------------
+# 
+#                  510
+# UVM_INFO ../ahb_agt/ahb_monitor.sv(76) @ 510: uvm_test_top.ahb_apb_env.ahb_top.agt[0].ahb_mon [AHB_Monitor] printing from monitor 
+#  -------------------------------------
+# Name      Type       Size  Value     
+# -------------------------------------
+# t_h       ahb_trans  -     @1252     
+#   Haddr   integral   32    'h800002ec
+#   Hwdata  integral   32    'h3604fbe 
+#   Hwrite  integral   1     1         
+#   Htrans  integral   2     3         
+#   Hsize   integral   2     'd1       
+#   Hburst  integral   3     'h1       
+#   Hrdata  integral   32    'h0       
+# -------------------------------------
+# 
+#                  510
+# size of a queue = 2
+# UVM_INFO ../apb_agt/apb_driver.sv(59) @ 530: uvm_test_top.ahb_apb_env.apb_top.agt[0].apb_drv [APB_DRIVER] printing from driver 
+#  ---------------------------------
+# Name       Type       Size  Value
+# ---------------------------------
+# req        apb_trans  -     @1083
+#   Paddr    integral   32    'h0  
+#   Penable  integral   1     'd0  
+#   Pwrite   integral   1     'd0  
+#   Pselx    integral   4     'd0  
+#   Prdata   integral   32    'h0  
+#   Pwdata   integral   32    'h0  
+# ---------------------------------
+# 
+# UVM_INFO ../apb_agt/apb_monitor.sv(66) @ 530: uvm_test_top.ahb_apb_env.apb_top.agt[0].apb_mon [AHB_Monitor] printing from monitor 
+#  --------------------------------------
+# Name       Type       Size  Value     
+# --------------------------------------
+# t_h        apb_trans  -     @1256     
+#   Paddr    integral   32    'h800002ea
+#   Penable  integral   1     'd0       
+#   Pwrite   integral   1     1         
+#   Pselx    integral   4     'd1       
+#   Prdata   integral   32    'h0       
+#   Pwdata   integral   32    'h7cf9    
+# --------------------------------------
+# 
+# ADDRESS COMPARED SUCESSFULLY
+# HAADR=800002ea	PADDR=800002ea
+# DATA COMPARED SUCESSFULLY
+# HDATA=7cf9	PDATA=7cf9
+# Width = 32, size 16 bits
+# UVM_INFO ../ahb_agt/ahb_driver.sv(79) @ 550: uvm_test_top.ahb_apb_env.ahb_top.agt[0].ahb_drv [AHB_DRIVER] printing from driver 
+#  -----------------------------------------------------------------------------------------------------------------------
+# Name                           Type       Size  Value                                                                  
+# -----------------------------------------------------------------------------------------------------------------------
+# req                            ahb_trans  -     @1099                                                                  
+#   begin_time                   time       64    510                                                                    
+#   end_time                     time       64    510                                                                    
+#   depth                        int        32    'd2                                                                    
+#   parent sequence (name)       string     22    unspecified_length_seq                                                 
+#   parent sequence (full name)  string     71    uvm_test_top.ahb_apb_env.ahb_top.agt[0].ahb_seqr.unspecified_length_seq
+#   sequencer                    string     48    uvm_test_top.ahb_apb_env.ahb_top.agt[0].ahb_seqr                       
+#   Haddr                        integral   32    'h800002f0                                                             
+#   Hwdata                       integral   32    'hf4d1fd9c                                                             
+#   Hwrite                       integral   1     1                                                                      
+#   Htrans                       integral   2     3                                                                      
+#   Hsize                        integral   2     'd1                                                                    
+#   Hburst                       integral   3     'h1                                                                    
+#   Hrdata                       integral   32    'h0                                                                    
+# -----------------------------------------------------------------------------------------------------------------------
+# 
+#                  550
+# UVM_INFO ../ahb_agt/ahb_monitor.sv(76) @ 550: uvm_test_top.ahb_apb_env.ahb_top.agt[0].ahb_mon [AHB_Monitor] printing from monitor 
+#  -------------------------------------
+# Name      Type       Size  Value     
+# -------------------------------------
+# t_h       ahb_trans  -     @1260     
+#   Haddr   integral   32    'h800002ee
+#   Hwdata  integral   32    'h39bad1f1
+#   Hwrite  integral   1     1         
+#   Htrans  integral   2     3         
+#   Hsize   integral   2     'd1       
+#   Hburst  integral   3     'h1       
+#   Hrdata  integral   32    'h0       
+# -------------------------------------
+# 
+#                  550
+# size of a queue = 2
+# UVM_INFO ../apb_agt/apb_driver.sv(59) @ 570: uvm_test_top.ahb_apb_env.apb_top.agt[0].apb_drv [APB_DRIVER] printing from driver 
+#  ---------------------------------
+# Name       Type       Size  Value
+# ---------------------------------
+# req        apb_trans  -     @1083
+#   Paddr    integral   32    'h0  
+#   Penable  integral   1     'd0  
+#   Pwrite   integral   1     'd0  
+#   Pselx    integral   4     'd0  
+#   Prdata   integral   32    'h0  
+#   Pwdata   integral   32    'h0  
+# ---------------------------------
+# 
+# UVM_INFO ../apb_agt/apb_monitor.sv(66) @ 570: uvm_test_top.ahb_apb_env.apb_top.agt[0].apb_mon [AHB_Monitor] printing from monitor 
+#  --------------------------------------
+# Name       Type       Size  Value     
+# --------------------------------------
+# t_h        apb_trans  -     @1264     
+#   Paddr    integral   32    'h800002ec
+#   Penable  integral   1     'd0       
+#   Pwrite   integral   1     1         
+#   Pselx    integral   4     'd1       
+#   Prdata   integral   32    'h0       
+#   Pwdata   integral   32    'h4fbe    
+# --------------------------------------
+# 
+# ADDRESS COMPARED SUCESSFULLY
+# HAADR=800002ec	PADDR=800002ec
+# DATA COMPARED SUCESSFULLY
+# HDATA=4fbe	PDATA=4fbe
+# Width = 32, size 16 bits
+# UVM_INFO ../ahb_agt/ahb_driver.sv(79) @ 590: uvm_test_top.ahb_apb_env.ahb_top.agt[0].ahb_drv [AHB_DRIVER] printing from driver 
+#  -----------------------------------------------------------------------------------------------------------------------
+# Name                           Type       Size  Value                                                                  
+# -----------------------------------------------------------------------------------------------------------------------
+# req                            ahb_trans  -     @1099                                                                  
+#   begin_time                   time       64    550                                                                    
+#   end_time                     time       64    550                                                                    
+#   depth                        int        32    'd2                                                                    
+#   parent sequence (name)       string     22    unspecified_length_seq                                                 
+#   parent sequence (full name)  string     71    uvm_test_top.ahb_apb_env.ahb_top.agt[0].ahb_seqr.unspecified_length_seq
+#   sequencer                    string     48    uvm_test_top.ahb_apb_env.ahb_top.agt[0].ahb_seqr                       
+#   Haddr                        integral   32    'h800002f2                                                             
+#   Hwdata                       integral   32    'hefb6f673                                                             
+#   Hwrite                       integral   1     1                                                                      
+#   Htrans                       integral   2     3                                                                      
+#   Hsize                        integral   2     'd1                                                                    
+#   Hburst                       integral   3     'h1                                                                    
+#   Hrdata                       integral   32    'h0                                                                    
+# -----------------------------------------------------------------------------------------------------------------------
+# 
+#                  590
+# UVM_INFO ../ahb_agt/ahb_monitor.sv(76) @ 590: uvm_test_top.ahb_apb_env.ahb_top.agt[0].ahb_mon [AHB_Monitor] printing from monitor 
+#  -------------------------------------
+# Name      Type       Size  Value     
+# -------------------------------------
+# t_h       ahb_trans  -     @1268     
+#   Haddr   integral   32    'h800002f0
+#   Hwdata  integral   32    'hf4d1fd9c
+#   Hwrite  integral   1     1         
+#   Htrans  integral   2     3         
+#   Hsize   integral   2     'd1       
+#   Hburst  integral   3     'h1       
+#   Hrdata  integral   32    'h0       
+# -------------------------------------
+# 
+#                  590
+# size of a queue = 2
+# UVM_INFO ../apb_agt/apb_driver.sv(59) @ 610: uvm_test_top.ahb_apb_env.apb_top.agt[0].apb_drv [APB_DRIVER] printing from driver 
+#  ---------------------------------
+# Name       Type       Size  Value
+# ---------------------------------
+# req        apb_trans  -     @1083
+#   Paddr    integral   32    'h0  
+#   Penable  integral   1     'd0  
+#   Pwrite   integral   1     'd0  
+#   Pselx    integral   4     'd0  
+#   Prdata   integral   32    'h0  
+#   Pwdata   integral   32    'h0  
+# ---------------------------------
+# 
+# UVM_INFO ../apb_agt/apb_monitor.sv(66) @ 610: uvm_test_top.ahb_apb_env.apb_top.agt[0].apb_mon [AHB_Monitor] printing from monitor 
+#  --------------------------------------
+# Name       Type       Size  Value     
+# --------------------------------------
+# t_h        apb_trans  -     @1272     
+#   Paddr    integral   32    'h800002ee
+#   Penable  integral   1     'd0       
+#   Pwrite   integral   1     1         
+#   Pselx    integral   4     'd1       
+#   Prdata   integral   32    'h0       
+#   Pwdata   integral   32    'h39ba    
+# --------------------------------------
+# 
+# ADDRESS COMPARED SUCESSFULLY
+# HAADR=800002ee	PADDR=800002ee
+# DATA COMPARED SUCESSFULLY
+# HDATA=39ba	PDATA=39ba
+# Width = 32, size 16 bits
+# UVM_INFO ../ahb_agt/ahb_driver.sv(79) @ 630: uvm_test_top.ahb_apb_env.ahb_top.agt[0].ahb_drv [AHB_DRIVER] printing from driver 
+#  -----------------------------------------------------------------------------------------------------------------------
+# Name                           Type       Size  Value                                                                  
+# -----------------------------------------------------------------------------------------------------------------------
+# req                            ahb_trans  -     @1099                                                                  
+#   begin_time                   time       64    590                                                                    
+#   end_time                     time       64    590                                                                    
+#   depth                        int        32    'd2                                                                    
+#   parent sequence (name)       string     22    unspecified_length_seq                                                 
+#   parent sequence (full name)  string     71    uvm_test_top.ahb_apb_env.ahb_top.agt[0].ahb_seqr.unspecified_length_seq
+#   sequencer                    string     48    uvm_test_top.ahb_apb_env.ahb_top.agt[0].ahb_seqr                       
+#   Haddr                        integral   32    'h800002f4                                                             
+#   Hwdata                       integral   32    'hd9fc91df                                                             
+#   Hwrite                       integral   1     1                                                                      
+#   Htrans                       integral   2     3                                                                      
+#   Hsize                        integral   2     'd1                                                                    
+#   Hburst                       integral   3     'h1                                                                    
+#   Hrdata                       integral   32    'h0                                                                    
+# -----------------------------------------------------------------------------------------------------------------------
+# 
+#                  630
+# UVM_INFO ../ahb_agt/ahb_monitor.sv(76) @ 630: uvm_test_top.ahb_apb_env.ahb_top.agt[0].ahb_mon [AHB_Monitor] printing from monitor 
+#  -------------------------------------
+# Name      Type       Size  Value     
+# -------------------------------------
+# t_h       ahb_trans  -     @1276     
+#   Haddr   integral   32    'h800002f2
+#   Hwdata  integral   32    'hefb6f673
+#   Hwrite  integral   1     1         
+#   Htrans  integral   2     3         
+#   Hsize   integral   2     'd1       
+#   Hburst  integral   3     'h1       
+#   Hrdata  integral   32    'h0       
+# -------------------------------------
+# 
+#                  630
+# size of a queue = 2
+# UVM_INFO ../apb_agt/apb_driver.sv(59) @ 650: uvm_test_top.ahb_apb_env.apb_top.agt[0].apb_drv [APB_DRIVER] printing from driver 
+#  ---------------------------------
+# Name       Type       Size  Value
+# ---------------------------------
+# req        apb_trans  -     @1083
+#   Paddr    integral   32    'h0  
+#   Penable  integral   1     'd0  
+#   Pwrite   integral   1     'd0  
+#   Pselx    integral   4     'd0  
+#   Prdata   integral   32    'h0  
+#   Pwdata   integral   32    'h0  
+# ---------------------------------
+# 
+# UVM_INFO ../apb_agt/apb_monitor.sv(66) @ 650: uvm_test_top.ahb_apb_env.apb_top.agt[0].apb_mon [AHB_Monitor] printing from monitor 
+#  --------------------------------------
+# Name       Type       Size  Value     
+# --------------------------------------
+# t_h        apb_trans  -     @1280     
+#   Paddr    integral   32    'h800002f0
+#   Penable  integral   1     'd0       
+#   Pwrite   integral   1     1         
+#   Pselx    integral   4     'd1       
+#   Prdata   integral   32    'h0       
+#   Pwdata   integral   32    'hfd9c    
+# --------------------------------------
+# 
+# ADDRESS COMPARED SUCESSFULLY
+# HAADR=800002f0	PADDR=800002f0
+# DATA COMPARED SUCESSFULLY
+# HDATA=fd9c	PDATA=fd9c
+# Width = 32, size 16 bits
+# UVM_INFO ../ahb_agt/ahb_driver.sv(79) @ 670: uvm_test_top.ahb_apb_env.ahb_top.agt[0].ahb_drv [AHB_DRIVER] printing from driver 
+#  -----------------------------------------------------------------------------------------------------------------------
+# Name                           Type       Size  Value                                                                  
+# -----------------------------------------------------------------------------------------------------------------------
+# req                            ahb_trans  -     @1099                                                                  
+#   begin_time                   time       64    630                                                                    
+#   end_time                     time       64    630                                                                    
+#   depth                        int        32    'd2                                                                    
+#   parent sequence (name)       string     22    unspecified_length_seq                                                 
+#   parent sequence (full name)  string     71    uvm_test_top.ahb_apb_env.ahb_top.agt[0].ahb_seqr.unspecified_length_seq
+#   sequencer                    string     48    uvm_test_top.ahb_apb_env.ahb_top.agt[0].ahb_seqr                       
+#   Haddr                        integral   32    'h800002f6                                                             
+#   Hwdata                       integral   32    'hf1e4f50e                                                             
+#   Hwrite                       integral   1     1                                                                      
+#   Htrans                       integral   2     3                                                                      
+#   Hsize                        integral   2     'd1                                                                    
+#   Hburst                       integral   3     'h1                                                                    
+#   Hrdata                       integral   32    'h0                                                                    
+# -----------------------------------------------------------------------------------------------------------------------
+# 
+#                  670
+# UVM_INFO ../ahb_agt/ahb_monitor.sv(76) @ 670: uvm_test_top.ahb_apb_env.ahb_top.agt[0].ahb_mon [AHB_Monitor] printing from monitor 
+#  -------------------------------------
+# Name      Type       Size  Value     
+# -------------------------------------
+# t_h       ahb_trans  -     @1284     
+#   Haddr   integral   32    'h800002f4
+#   Hwdata  integral   32    'hd9fc91df
+#   Hwrite  integral   1     1         
+#   Htrans  integral   2     3         
+#   Hsize   integral   2     'd1       
+#   Hburst  integral   3     'h1       
+#   Hrdata  integral   32    'h0       
+# -------------------------------------
+# 
+#                  670
+# size of a queue = 2
+# UVM_INFO ../apb_agt/apb_driver.sv(59) @ 690: uvm_test_top.ahb_apb_env.apb_top.agt[0].apb_drv [APB_DRIVER] printing from driver 
+#  ---------------------------------
+# Name       Type       Size  Value
+# ---------------------------------
+# req        apb_trans  -     @1083
+#   Paddr    integral   32    'h0  
+#   Penable  integral   1     'd0  
+#   Pwrite   integral   1     'd0  
+#   Pselx    integral   4     'd0  
+#   Prdata   integral   32    'h0  
+#   Pwdata   integral   32    'h0  
+# ---------------------------------
+# 
+# UVM_INFO ../apb_agt/apb_monitor.sv(66) @ 690: uvm_test_top.ahb_apb_env.apb_top.agt[0].apb_mon [AHB_Monitor] printing from monitor 
+#  --------------------------------------
+# Name       Type       Size  Value     
+# --------------------------------------
+# t_h        apb_trans  -     @1288     
+#   Paddr    integral   32    'h800002f2
+#   Penable  integral   1     'd0       
+#   Pwrite   integral   1     1         
+#   Pselx    integral   4     'd1       
+#   Prdata   integral   32    'h0       
+#   Pwdata   integral   32    'hefb6    
+# --------------------------------------
+# 
+# ADDRESS COMPARED SUCESSFULLY
+# HAADR=800002f2	PADDR=800002f2
+# DATA COMPARED SUCESSFULLY
+# HDATA=efb6	PDATA=efb6
+# Width = 32, size 16 bits
+# UVM_INFO ../ahb_agt/ahb_driver.sv(79) @ 710: uvm_test_top.ahb_apb_env.ahb_top.agt[0].ahb_drv [AHB_DRIVER] printing from driver 
+#  -----------------------------------------------------------------------------------------------------------------------
+# Name                           Type       Size  Value                                                                  
+# -----------------------------------------------------------------------------------------------------------------------
+# req                            ahb_trans  -     @1099                                                                  
+#   begin_time                   time       64    670                                                                    
+#   end_time                     time       64    670                                                                    
+#   depth                        int        32    'd2                                                                    
+#   parent sequence (name)       string     22    unspecified_length_seq                                                 
+#   parent sequence (full name)  string     71    uvm_test_top.ahb_apb_env.ahb_top.agt[0].ahb_seqr.unspecified_length_seq
+#   sequencer                    string     48    uvm_test_top.ahb_apb_env.ahb_top.agt[0].ahb_seqr                       
+#   Haddr                        integral   32    'h800002f8                                                             
+#   Hwdata                       integral   32    'hcd59ab27                                                             
+#   Hwrite                       integral   1     1                                                                      
+#   Htrans                       integral   2     3                                                                      
+#   Hsize                        integral   2     'd1                                                                    
+#   Hburst                       integral   3     'h1                                                                    
+#   Hrdata                       integral   32    'h0                                                                    
+# -----------------------------------------------------------------------------------------------------------------------
+# 
+#                  710
+# UVM_INFO ../ahb_agt/ahb_monitor.sv(76) @ 710: uvm_test_top.ahb_apb_env.ahb_top.agt[0].ahb_mon [AHB_Monitor] printing from monitor 
+#  -------------------------------------
+# Name      Type       Size  Value     
+# -------------------------------------
+# t_h       ahb_trans  -     @1292     
+#   Haddr   integral   32    'h800002f6
+#   Hwdata  integral   32    'hf1e4f50e
+#   Hwrite  integral   1     1         
+#   Htrans  integral   2     3         
+#   Hsize   integral   2     'd1       
+#   Hburst  integral   3     'h1       
+#   Hrdata  integral   32    'h0       
+# -------------------------------------
+# 
+#                  710
+# size of a queue = 2
+# UVM_INFO ../apb_agt/apb_driver.sv(59) @ 730: uvm_test_top.ahb_apb_env.apb_top.agt[0].apb_drv [APB_DRIVER] printing from driver 
+#  ---------------------------------
+# Name       Type       Size  Value
+# ---------------------------------
+# req        apb_trans  -     @1083
+#   Paddr    integral   32    'h0  
+#   Penable  integral   1     'd0  
+#   Pwrite   integral   1     'd0  
+#   Pselx    integral   4     'd0  
+#   Prdata   integral   32    'h0  
+#   Pwdata   integral   32    'h0  
+# ---------------------------------
+# 
+# UVM_INFO ../apb_agt/apb_monitor.sv(66) @ 730: uvm_test_top.ahb_apb_env.apb_top.agt[0].apb_mon [AHB_Monitor] printing from monitor 
+#  --------------------------------------
+# Name       Type       Size  Value     
+# --------------------------------------
+# t_h        apb_trans  -     @1296     
+#   Paddr    integral   32    'h800002f4
+#   Penable  integral   1     'd0       
+#   Pwrite   integral   1     1         
+#   Pselx    integral   4     'd1       
+#   Prdata   integral   32    'h0       
+#   Pwdata   integral   32    'h91df    
+# --------------------------------------
+# 
+# ADDRESS COMPARED SUCESSFULLY
+# HAADR=800002f4	PADDR=800002f4
+# DATA COMPARED SUCESSFULLY
+# HDATA=91df	PDATA=91df
+# Width = 32, size 16 bits
+# UVM_INFO ../ahb_agt/ahb_driver.sv(79) @ 750: uvm_test_top.ahb_apb_env.ahb_top.agt[0].ahb_drv [AHB_DRIVER] printing from driver 
+#  -----------------------------------------------------------------------------------------------------------------------
+# Name                           Type       Size  Value                                                                  
+# -----------------------------------------------------------------------------------------------------------------------
+# req                            ahb_trans  -     @1099                                                                  
+#   begin_time                   time       64    710                                                                    
+#   end_time                     time       64    710                                                                    
+#   depth                        int        32    'd2                                                                    
+#   parent sequence (name)       string     22    unspecified_length_seq                                                 
+#   parent sequence (full name)  string     71    uvm_test_top.ahb_apb_env.ahb_top.agt[0].ahb_seqr.unspecified_length_seq
+#   sequencer                    string     48    uvm_test_top.ahb_apb_env.ahb_top.agt[0].ahb_seqr                       
+#   Haddr                        integral   32    'h800002fa                                                             
+#   Hwdata                       integral   32    'h22508ae7                                                             
+#   Hwrite                       integral   1     1                                                                      
+#   Htrans                       integral   2     3                                                                      
+#   Hsize                        integral   2     'd1                                                                    
+#   Hburst                       integral   3     'h1                                                                    
+#   Hrdata                       integral   32    'h0                                                                    
+# -----------------------------------------------------------------------------------------------------------------------
+# 
+#                  750
+# UVM_INFO ../ahb_agt/ahb_monitor.sv(76) @ 750: uvm_test_top.ahb_apb_env.ahb_top.agt[0].ahb_mon [AHB_Monitor] printing from monitor 
+#  -------------------------------------
+# Name      Type       Size  Value     
+# -------------------------------------
+# t_h       ahb_trans  -     @1300     
+#   Haddr   integral   32    'h800002f8
+#   Hwdata  integral   32    'hcd59ab27
+#   Hwrite  integral   1     1         
+#   Htrans  integral   2     3         
+#   Hsize   integral   2     'd1       
+#   Hburst  integral   3     'h1       
+#   Hrdata  integral   32    'h0       
+# -------------------------------------
+# 
+#                  750
+# size of a queue = 2
+# UVM_INFO ../apb_agt/apb_driver.sv(59) @ 770: uvm_test_top.ahb_apb_env.apb_top.agt[0].apb_drv [APB_DRIVER] printing from driver 
+#  ---------------------------------
+# Name       Type       Size  Value
+# ---------------------------------
+# req        apb_trans  -     @1083
+#   Paddr    integral   32    'h0  
+#   Penable  integral   1     'd0  
+#   Pwrite   integral   1     'd0  
+#   Pselx    integral   4     'd0  
+#   Prdata   integral   32    'h0  
+#   Pwdata   integral   32    'h0  
+# ---------------------------------
+# 
+# UVM_INFO ../apb_agt/apb_monitor.sv(66) @ 770: uvm_test_top.ahb_apb_env.apb_top.agt[0].apb_mon [AHB_Monitor] printing from monitor 
+#  --------------------------------------
+# Name       Type       Size  Value     
+# --------------------------------------
+# t_h        apb_trans  -     @1304     
+#   Paddr    integral   32    'h800002f6
+#   Penable  integral   1     'd0       
+#   Pwrite   integral   1     1         
+#   Pselx    integral   4     'd1       
+#   Prdata   integral   32    'h0       
+#   Pwdata   integral   32    'hf1e4    
+# --------------------------------------
+# 
+# ADDRESS COMPARED SUCESSFULLY
+# HAADR=800002f6	PADDR=800002f6
+# DATA COMPARED SUCESSFULLY
+# HDATA=f1e4	PDATA=f1e4
+# Width = 32, size 16 bits
+# UVM_INFO ../ahb_agt/ahb_monitor.sv(76) @ 790: uvm_test_top.ahb_apb_env.ahb_top.agt[0].ahb_mon [AHB_Monitor] printing from monitor 
+#  -------------------------------------
+# Name      Type       Size  Value     
+# -------------------------------------
+# t_h       ahb_trans  -     @1308     
+#   Haddr   integral   32    'h800002fa
+#   Hwdata  integral   32    'h22508ae7
+#   Hwrite  integral   1     1         
+#   Htrans  integral   2     3         
+#   Hsize   integral   2     'd1       
+#   Hburst  integral   3     'h1       
+#   Hrdata  integral   32    'h0       
+# -------------------------------------
+# 
+#                  790
+# size of a queue = 2
+# UVM_INFO ../apb_agt/apb_driver.sv(59) @ 810: uvm_test_top.ahb_apb_env.apb_top.agt[0].apb_drv [APB_DRIVER] printing from driver 
+#  ---------------------------------
+# Name       Type       Size  Value
+# ---------------------------------
+# req        apb_trans  -     @1083
+#   Paddr    integral   32    'h0  
+#   Penable  integral   1     'd0  
+#   Pwrite   integral   1     'd0  
+#   Pselx    integral   4     'd0  
+#   Prdata   integral   32    'h0  
+#   Pwdata   integral   32    'h0  
+# ---------------------------------
+# 
+# UVM_INFO ../apb_agt/apb_monitor.sv(66) @ 810: uvm_test_top.ahb_apb_env.apb_top.agt[0].apb_mon [AHB_Monitor] printing from monitor 
+#  --------------------------------------
+# Name       Type       Size  Value     
+# --------------------------------------
+# t_h        apb_trans  -     @1313     
+#   Paddr    integral   32    'h800002f8
+#   Penable  integral   1     'd0       
+#   Pwrite   integral   1     1         
+#   Pselx    integral   4     'd1       
+#   Prdata   integral   32    'h0       
+#   Pwdata   integral   32    'hab27    
+# --------------------------------------
+# 
+# ADDRESS COMPARED SUCESSFULLY
+# HAADR=800002f8	PADDR=800002f8
+# DATA COMPARED SUCESSFULLY
+# HDATA=ab27	PDATA=ab27
+# Width = 32, size 16 bits
+# UVM_INFO ../ahb_agt/ahb_monitor.sv(76) @ 830: uvm_test_top.ahb_apb_env.ahb_top.agt[0].ahb_mon [AHB_Monitor] printing from monitor 
+#  -------------------------------------
+# Name      Type       Size  Value     
+# -------------------------------------
+# t_h       ahb_trans  -     @1317     
+#   Haddr   integral   32    'h800002fa
+#   Hwdata  integral   32    'h22508ae7
+#   Hwrite  integral   1     1         
+#   Htrans  integral   2     3         
+#   Hsize   integral   2     'd1       
+#   Hburst  integral   3     'h1       
+#   Hrdata  integral   32    'h0       
+# -------------------------------------
+# 
+#                  830
+# size of a queue = 2
+# UVM_INFO verilog_src/uvm-1.1d/src/base/uvm_objection.svh(1267) @ 850: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+# UVM_INFO ../ahb_agt/ahb_driver.sv(86) @ 850: uvm_test_top.ahb_apb_env.ahb_top.agt[0].ahb_drv [ahb_driver] Report: AHB  driver sent 19 transactions
+# UVM_INFO ../ahb_agt/ahb_monitor.sv(81) @ 850: uvm_test_top.ahb_apb_env.ahb_top.agt[0].ahb_mon [ahb_monitor] Report: AHB  monitor collect 20 transactions
+# UVM_INFO ../apb_agt/apb_driver.sv(63) @ 850: uvm_test_top.ahb_apb_env.apb_top.agt[0].apb_drv [apb_driver] Report: APB  driver sent 18 transactions
+# UVM_INFO ../apb_agt/apb_monitor.sv(71) @ 850: uvm_test_top.ahb_apb_env.apb_top.agt[0].apb_mon [apb_monitor] Report: APB  monitor collect 18 transactions
+# UVM_INFO ../tb/scoreboard.sv(180) @ 850: uvm_test_top.ahb_apb_env.sb [scoreboard] Report: Number of DATA VERIFIED ---> 18
+# 
+# --- UVM Report Summary ---
+# 
+# ** Report counts by severity
+# UVM_INFO :   85
+# UVM_WARNING :    0
+# UVM_ERROR :    0
+# UVM_FATAL :    0
+# ** Report counts by id
+# [AHB_DRIVER]    19
+# [AHB_Monitor]    38
+# [APB_DRIVER]    18
+# [Questa UVM]     2
+# [RNTST]     1
+# [TEST_DONE]     1
+# [UVMTOP]     1
+# [ahb_driver]     1
+# [ahb_monitor]     1
+# [apb_driver]     1
+# [apb_monitor]     1
+# [scoreboard]     1
+# ** Note: $finish    : /home/cad/eda/Mentor_Graphics/Questasim/questasim/linux_x86_64/../verilog_src/uvm-1.1d/src/base/uvm_root.svh(430)
+#    Time: 850 ns  Iteration: 55  Instance: /top
+# Saving coverage database on exit...
+# End time: 20:12:32 on Mar 03,2024, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 1
